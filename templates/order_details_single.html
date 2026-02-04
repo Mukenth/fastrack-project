@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Summary</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom Style -->
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .order-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+        }
+
+        .order-img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid #eee;
+        }
+
+        .product-title {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .price {
+            color: #6f42c1;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .total-box {
+            background: #f3efff;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #4b2aad;
+        }
+
+        .user-box {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px dashed #ddd;
+        }
+
+        .btn-pay {
+            background: linear-gradient(135deg, #6f42c1, #8e5cff);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .btn-pay:hover {
+            background: linear-gradient(135deg, #59339d, #6f42c1);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ NAVBAR (Same as other pages) -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" height="40">
+        </a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav mx-auto fw-semibold">
+                <li class="nav-item me-4"><a class="nav-link" href="{{ url_for('watch') }}">WATCHES</a></li>
+                <li class="nav-item me-4"><a class="nav-link" href="{{ url_for('smartwatch') }}">SMART WATCHES</a></li>
+                <li class="nav-item me-4"><a class="nav-link" href="{{ url_for('sale') }}">SALE</a></li>
+                <li class="nav-item me-4"><a class="nav-link" href="{{ url_for('gift') }}">GIFTING</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('accessories') }}">ACCESSORIES</a></li>
+            </ul>
+
+            <div class="d-flex gap-3 align-items-center">
+
+                <!-- Search -->
+                <button class="btn btn-light rounded-circle" id="search-icon">
+                    <i class="bi bi-search"></i>
+                </button>
+
+                <!-- Profile -->
+                {% if 'user_id' in session %}
+                <div class="dropdown">
+                    <a class="btn btn-light rounded-circle dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="bi bi-person"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ url_for('profile') }}">Profile</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('user_orders') }}">Orders</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}">Logout</a></li>
+                    </ul>
+                </div>
+                {% else %}
+                <a href="{{ url_for('login_user') }}" class="btn btn-light rounded-circle">
+                    <i class="bi bi-person"></i>
+                </a>
+                {% endif %}
+
+                <!-- Favorites -->
+                <a href="{{ url_for('favorites') }}" class="btn btn-light rounded-circle">
+                    <i class="bi bi-heart-fill text-danger"></i>
+                </a>
+
+                <!-- Cart -->
+                <a href="{{ url_for('view_cart') }}" class="btn btn-light rounded-circle">
+                    <i class="bi bi-bag"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ✅ YOUR EXISTING CODE (UNCHANGED) -->
+<div class="container py-5">
+    <div class="card order-card p-4">
+
+        <h3 class="text-center mb-4">🧾 Order Summary</h3>
+
+        <div class="row align-items-center">
+            <div class="col-md-4 mb-3 mb-md-0">
+                <img src="{{ url_for('static', filename='image/'+item.image_path) }}"
+                     class="order-img"
+                     alt="{{ item.product_name }}">
+            </div>
+
+            <div class="col-md-8">
+                <h4 class="product-title">{{ item.product_name }}</h4>
+                <p class="price">Price: ₹ {{ item.price }}</p>
+                <p>Quantity: {{ item.quantity }}</p>
+
+                <div class="total-box mt-3">
+                    Total Amount: ₹ {{ item.price * item.quantity }}
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h5>👤 User Details</h5>
+        <div class="user-box">
+            <p><strong>Name:</strong> {{ user.name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+        </div>
+
+        <form action="{{ url_for('confirm_single_order') }}" method="post" class="text-end">
+            <button type="submit" class="btn btn-pay mt-4">
+                Proceed to Payment →
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gifts for Her</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: #ffffff;
+            color: #222;
+            border-radius: 30px;
+            border: 1px solid #e0e0e0;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .back-btn span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .gift-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .gift-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .price {
+            color: #e63946;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .logo {
+            height: 70px;
+        }
+
+        .icons i {
+            font-size: 18px;
+            margin-left: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" alt="Fastrack" height="40">
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="menu">
+
+            <!-- Center Links -->
+            <ul class="navbar-nav mx-auto fw-semibold">
+                <li class="nav-item me-4">
+                    <a class="nav-link" href="{{ url_for('watch') }}">WATCHES</a>
+                </li>
+                <li class="nav-item me-4">
+                    <a class="nav-link" href="{{ url_for('smartwatch') }}">SMART WATCHES</a>
+                </li>
+                <li class="nav-item me-4">
+                    <a class="nav-link" href="{{ url_for('sale') }}">SALE</a>
+                </li>
+                <li class="nav-item me-4">
+                    <a class="nav-link" href="{{ url_for('gift') }}">GIFTING</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('accessories') }}">ACCESSORIES</a>
+                </li>
+            </ul>
+
+            <!-- Right Icons -->
+            <div class="d-flex align-items-center gap-3">
+
+                <!-- Search Button -->
+                <button class="btn btn-light rounded-circle" id="search-icon">
+                    <i class="bi bi-search"></i>
+                </button>
+
+                <!-- Search Form (hidden by default) -->
+                <form id="navbar-search-form" class="d-none ms-2" onsubmit="return handleSearch(event)">
+                    <input type="text" id="navbar-search-input" class="form-control form-control-sm"
+                           placeholder="Search..." />
+                </form>
+
+                <!-- User Dropdown -->
+                {% if 'user_id' in session %}
+                <div class="dropdown">
+                    <a class="btn btn-light rounded-circle dropdown-toggle"
+                       href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person"></i>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                        <li><a class="dropdown-item" href="{{ url_for('profile') }}">
+                            <i class="bi bi-person-circle me-2"></i> Profile</a>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ url_for('user_orders') }}">
+                            <i class="bi bi-box-seam me-2"></i> Orders</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}">
+                            <i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+                        </li>
+                    </ul>
+                </div>
+                {% else %}
+                <a href="{{ url_for('login_user') }}" class="btn btn-light rounded-circle">
+                    <i class="bi bi-person"></i>
+                </a>
+                {% endif %}
+
+                <!-- Wishlist -->
+                <button class="btn btn-light rounded-circle">
+                    <i class="bi bi-heart"></i>
+                </button>
+
+                <!-- Cart -->
+                <a href="{{ url_for('view_cart') }}" class="btn btn-light rounded-circle position-relative">
+                    <i class="bi bi-bag"></i>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="container py-5">
+    <h2 class="text-center mb-4">🎁 couples special</h2>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="gift-card">
+                <img src="{{ url_for('static', filename='image/couple1.png') }}" alt="Men Watch">
+                <h6 class="mt-3">Men’s Watch</h6>
+                <p class="price">₹3,499</p>
+                <button class="btn btn-dark btn-sm">View Product</button>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="gift-card">
+                <img src="{{ url_for('static', filename='image/couple2.png') }}" alt="Wallet">
+                <h6 class="mt-3">Leather Wallet</h6>
+                <p class="price">₹1,299</p>
+                <button class="btn btn-dark btn-sm">View Product</button>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="gift-card">
+                <img src="{{ url_for('static', filename='image/couple3.png') }}" alt="Perfume">
+                <h6 class="mt-3">Men’s Perfume</h6>
+                <p class="price">₹2,199</p>
+                <button class="btn btn-dark btn-sm">View Product</button>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="gift-card">
+                <img src="{{ url_for('static', filename='image/couple4.png') }}" alt="Sunglasses">
+                <h6 class="mt-3">Stylish Sunglasses</h6>
+                <p class="price">₹1,799</p>
+                <button class="btn btn-dark btn-sm">View Product</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{{ url_for('gift') }}" class="btn btn-outline-dark px-4">← Back</a>
+    </div>
+</div>
+<script>
+    const searchIcon = document.getElementById('search-icon');
+    const searchForm = document.getElementById('navbar-search-form');
+    const searchInput = document.getElementById('navbar-search-input');
+
+    // Toggle search input when icon is clicked
+    searchIcon.addEventListener('click', () => {
+        searchForm.classList.toggle('d-none');
+        if (!searchForm.classList.contains('d-none')) {
+            searchInput.focus();
+        }
+    });
+
+    // Handle search submit
+    function handleSearch(event) {
+        event.preventDefault();
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (query.includes('smart')) {
+            window.location.href = "{{ url_for('smartwatch') }}";
+        } else if (query.includes('gift')) {
+            window.location.href = "{{ url_for('gift') }}";
+        } else if (query.includes('watch')) {
+            window.location.href = "{{ url_for('watch') }}";
+        } else if (query.includes('sale')) {
+            window.location.href = "{{ url_for('sale') }}";
+        } else if (query.includes('accessories')) {
+            window.location.href = "{{ url_for('accessories') }}";
+        } else {
+            alert('No results found!');
+        }
+    }
+</script>
+</body>
+</html>

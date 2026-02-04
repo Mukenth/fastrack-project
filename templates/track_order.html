@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <h3 class="mb-4 text-center text-primary fw-bold">Track Order #{{ order.id }}</h3>
+
+    <div class="order-card p-4 shadow-sm rounded-4 bg-gradient-to-r from-blue-900 to-indigo-900 text-light">
+
+        <!-- Products -->
+        <p><strong>Products:</strong></p>
+        <ul>
+            {% for item in items %}
+            <li>{{ item.product_name }} × {{ item.quantity }} (₹{{ item.price }})</li>
+            {% endfor %}
+        </ul>
+
+        <!-- Shipping -->
+        <p><strong>Shipping Address:</strong> {{ order.address }}</p>
+        <p><strong>Ordered on:</strong> {{ order.created_at.strftime('%d %b %Y') }}</p>
+
+        <!-- Delivery info -->
+        <p><strong>Estimated Delivery Date:</strong> {{ delivery_date.strftime('%d %b %Y') }}</p>
+        <p><strong>Days Left:</strong> {{ days_left }} day(s)</p>
+
+        <!-- Status Progress Bar -->
+        <div class="mb-3">
+            <p class="mb-1 fw-bold">Current Status:</p>
+            <div class="progress rounded-pill" style="height: 22px;">
+                <div class="progress-bar 
+                    {% if order.status == 'Pending' %}bg-warning{% elif order.status == 'Shipped' %}bg-info{% elif order.status == 'Delivered' %}bg-success{% else %}bg-secondary{% endif %}" 
+                    role="progressbar"
+                    style="width: {% if order.status == 'Pending' %}33{% elif order.status == 'Shipped' %}66{% elif order.status == 'Delivered' %}100{% else %}0{% endif %}%"
+                    aria-valuenow="{% if order.status == 'Pending' %}33{% elif order.status == 'Shipped' %}66{% elif order.status == 'Delivered' %}100{% else %}0{% endif %}" 
+                    aria-valuemin="0" aria-valuemax="100">
+                    {{ order.status }}
+                </div>
+            </div>
+        </div>
+
+        <a href="{{ url_for('user_orders') }}" class="btn btn-outline-light btn-sm">Back to Orders</a>
+    </div>
+</div>
+
+<style>
+.order-card {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    border: 2px solid rgba(255,255,255,0.15);
+    color: #f8fafc;
+}
+.progress {
+    background-color: rgba(255,255,255,0.2);
+}
+.progress-bar {
+    font-weight: 600;
+    text-align: center;
+    color: #1f2937;
+}
+</style>
+{% endblock %}

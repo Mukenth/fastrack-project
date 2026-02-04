@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart Payment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fa;
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .card img {
+            border-radius: 8px;
+        }
+        .total-card {
+            background: #f8f9fa;
+            font-weight: 500;
+        }
+        .address-card {
+            background: #fff3cd;
+        }
+        .btn-success {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <h3 class="mb-4">Checkout 🛒</h3>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="card mb-3">
+            <div class="row g-0 align-items-center">
+                <div class="col-md-4 text-center">
+                    <img src="{{ url_for('static', filename='image/' + item.image_path) }}" 
+                         class="img-fluid" alt="{{ item.product_name }}">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ item.product_name }}</h5>
+                        <p class="card-text">Price: ₹{{ item.price }}</p>
+                        <p class="card-text">Quantity: {{ item.quantity }}</p>
+                        <p class="card-text">Subtotal: ₹{{ item.price * item.quantity }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Total Amount -->
+        <div class="card p-3 mb-3 total-card">
+            <h5>Total Amount: ₹ {{ total_amount }}</h5>
+        </div>
+
+        <!-- User Address Section -->
+<div class="card p-3 mb-3 address-card">
+    <h5>User Address</h5>
+
+    <form method="POST" action="{{ url_for('create_cart_order') }}">
+        {% if user_address %}
+            <!-- Auto-filled address, readonly -->
+            <div class="mb-2">
+                <label>Address Line</label>
+                <input type="text" name="address_line" class="form-control" value="{{ user_address.address_line }}" readonly>
+            </div>
+            <div class="mb-2">
+                <label>City</label>
+                <input type="text" name="city" class="form-control" value="{{ user_address.city }}" readonly>
+            </div>
+            <div class="mb-2">
+                <label>State</label>
+                <input type="text" name="state" class="form-control" value="{{ user_address.state }}" readonly>
+            </div>
+            <div class="mb-2">
+                <label>ZIP Code</label>
+                <input type="text" name="zip_code" class="form-control" value="{{ user_address.zip_code }}" readonly>
+            </div>
+            <div class="mb-2">
+                <label>Country</label>
+                <input type="text" name="country" class="form-control" value="{{ user_address.country }}" readonly>
+            </div>
+        {% else %}
+            <!-- Let user enter address manually -->
+            <div class="mb-2">
+                <label>Address Line</label>
+                <input type="text" name="address_line" class="form-control" placeholder="Enter your address" required>
+            </div>
+            <div class="mb-2">
+                <label>City</label>
+                <input type="text" name="city" class="form-control" placeholder="Enter your city" required>
+            </div>
+            <div class="mb-2">
+                <label>State</label>
+                <input type="text" name="state" class="form-control" placeholder="Enter your state" required>
+            </div>
+            <div class="mb-2">
+                <label>ZIP Code</label>
+                <input type="text" name="zip_code" class="form-control" placeholder="Enter ZIP code" required>
+            </div>
+            <div class="mb-2">
+                <label>Country</label>
+                <input type="text" name="country" class="form-control" placeholder="Enter your country" required>
+            </div>
+        {% endif %}
+
+        <!-- Payment Button -->
+        <button class="btn btn-success w-100 mt-3">
+            Proceed to Payment
+        </button>
+    </form>
+</div>
+
+    {% else %}
+        <p class="alert alert-info">Your cart is empty.</p>
+    {% endif %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

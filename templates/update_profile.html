@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Update Profile | Fastrack</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding-top: 80px;
+    }
+
+    .update-card {
+        max-width: 500px;
+        margin: auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 25px;
+        padding: 40px;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .update-card::before {
+        content: "";
+        position: absolute;
+        width: 120%;
+        height: 120%;
+        background: linear-gradient(45deg, #ff7e5f, #feb47b);
+        top: -50%;
+        left: -50%;
+        transform: rotate(45deg);
+        opacity: 0.15;
+    }
+
+    .update-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 35px 80px rgba(0,0,0,0.35);
+    }
+
+    .update-card h3 {
+        text-align: center;
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 30px;
+        z-index: 1;
+        position: relative;
+    }
+
+    .update-card label {
+        font-weight: 600;
+        color: #555;
+        z-index: 1;
+        position: relative;
+    }
+
+    .update-card .form-control {
+        border-radius: 14px;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        transition: 0.3s ease;
+    }
+
+    .update-card .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.25rem rgba(102,126,234,0.25);
+    }
+
+    .update-card .btn-primary {
+        border-radius: 14px;
+        font-weight: 600;
+        padding: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .update-card .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(118,75,162,0.4);
+    }
+
+    .update-card .btn-secondary {
+        border-radius: 14px;
+        padding: 12px;
+        font-weight: 600;
+    }
+
+    /* Navbar customization */
+    .navbar {
+        background-color: #fff !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .navbar .nav-link {
+        font-weight: 600;
+        color: #333 !important;
+    }
+
+    .navbar .nav-link:hover {
+        color: #667eea !important;
+    }
+
+    .navbar-brand img {
+        height: 40px;
+    }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" alt="Fastrack" height="40">
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="menu">
+
+            <!-- Center Links -->
+            <ul class="navbar-nav mx-auto fw-semibold">
+                <li class="nav-item me-4">
+                    <a class="nav-link" href="{{ url_for('watch') }}">WATCHES</a>
+                </li>
+                <li class="nav-item me-4">
+                    <a class="nav-link" href="{{ url_for('smartwatch') }}">SMART WATCHES</a>
+                </li>
+                <li class="nav-item me-4">
+                    <a class="nav-link" href="{{ url_for('sale') }}">SALE</a>
+                </li>
+                <li class="nav-item me-4">
+                    <a class="nav-link" href="{{ url_for('gift') }}">GIFTING</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('accessories') }}">ACCESSORIES</a>
+                </li>
+            </ul>
+
+            <!-- Right Icons -->
+            <div class="d-flex align-items-center gap-3">
+
+                <!-- Search Button -->
+                <button class="btn btn-light rounded-circle" id="search-icon">
+                    <i class="bi bi-search"></i>
+                </button>
+
+                <!-- Search Form (hidden by default) -->
+                <form id="navbar-search-form" class="d-none ms-2" onsubmit="return handleSearch(event)">
+                    <input type="text" id="navbar-search-input" class="form-control form-control-sm"
+                           placeholder="Search..." />
+                </form>
+
+                <!-- User Dropdown -->
+                {% if 'user_id' in session %}
+                <div class="dropdown">
+                    <a class="btn btn-light rounded-circle dropdown-toggle"
+                       href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person"></i>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                        <li><a class="dropdown-item" href="{{ url_for('profile') }}">
+                            <i class="bi bi-person-circle me-2"></i> Profile</a>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ url_for('user_orders') }}">
+                            <i class="bi bi-box-seam me-2"></i> Orders</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}">
+                            <i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+                        </li>
+                    </ul>
+                </div>
+                {% else %}
+                <a href="{{ url_for('login_user') }}" class="btn btn-light rounded-circle">
+                    <i class="bi bi-person"></i>
+                </a>
+                {% endif %}
+
+                <!-- Wishlist -->
+                <button class="btn btn-light rounded-circle">
+                    <i class="bi bi-heart"></i>
+                </button>
+
+                <!-- Cart -->
+                <a href="{{ url_for('view_cart') }}" class="btn btn-light rounded-circle position-relative">
+                    <i class="bi bi-bag"></i>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- ================= NAVBAR END ================= -->
+
+<!-- ================= UPDATE PROFILE CARD ================= -->
+<div class="container py-5">
+    <div class="update-card">
+
+        <h3>Update Profile ✏️</h3>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text" name="name" value="{{ user.name }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ user.email }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="text" name="password" value="{{ user.password }}" class="form-control" required>
+            </div>
+            <button class="btn btn-primary w-100">Save Changes</button>
+        </form>
+
+        <a href="{{ url_for('profile') }}" class="btn btn-secondary w-100 mt-2">Back to Profile</a>
+    </div>
+</div>
+<script>
+    const searchIcon = document.getElementById('search-icon');
+    const searchForm = document.getElementById('navbar-search-form');
+    const searchInput = document.getElementById('navbar-search-input');
+
+    // Toggle search input when icon is clicked
+    searchIcon.addEventListener('click', () => {
+        searchForm.classList.toggle('d-none');
+        if (!searchForm.classList.contains('d-none')) {
+            searchInput.focus();
+        }
+    });
+
+    // Handle search submit
+    function handleSearch(event) {
+        event.preventDefault();
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (query.includes('smart')) {
+            window.location.href = "{{ url_for('smartwatch') }}";
+        } else if (query.includes('gift')) {
+            window.location.href = "{{ url_for('gift') }}";
+        } else if (query.includes('watch')) {
+            window.location.href = "{{ url_for('watch') }}";
+        } else if (query.includes('sale')) {
+            window.location.href = "{{ url_for('sale') }}";
+        } else if (query.includes('accessories')) {
+            window.location.href = "{{ url_for('accessories') }}";
+        } else {
+            alert('No results found!');
+        }
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
